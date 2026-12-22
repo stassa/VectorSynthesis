@@ -6,7 +6,8 @@
 
 :-use_module(src(state_operations)).
 :-use_module(src(state_vector)).
-:-use_module(data(specification)).
+:- configuration:specification_module(P,_M),
+        use_module(P).
 
 /** <module> Predicates to print vector access primitives to a file.
 */
@@ -113,7 +114,8 @@ access_level([],Ts_Acc,Ts,Ls_Acc,Ls):-
         maplist(reverse,[Ts_Acc,Ls_Acc],[Ts,Ls])
         ,!.
 access_level([state_vector_term(N,Ss)|Vs],Ts_Acc,Ts,Ls_Acc,Ls):-
-        specification:list_type(N)
+        configuration:specification_module(_,SM)
+        ,SM:list_type(N)
         ,!
         ,access_level(Vs,Ts_Acc,Ts,[state_vector_term(N,Ss)|Ls_Acc],Ls).
 access_level([state_vector_term(N,Ss)|Vs],Ts_Acc,Ts,Ls_Acc,Ls):-
@@ -272,12 +274,14 @@ write_access_comment(Strm,Hs):-
 access_kind([inspect,F,_T,_Vs],term_inspector(F)).
 access_kind([modify,F,_T,_Vs1,_Vs2],term_modifier(F)).
 access_kind([inspect,F,El,_Arg,_Vs],list_inspector(F,El)):-
-        !
-        ,specification:list_type(F)
+        configuration:specification_module(_,SM)
+        ,!
+        ,SM:list_type(F)
         ,compound(El).
 access_kind([inspect,F,El,_Arg,_Vs],element_inspector(F,El)):-
-        !
-        ,specification:list_type(F)
+        configuration:specification_module(_,SM)
+        ,!
+        ,SM:list_type(F)
         ,atomic(El).
 access_kind([inspect,F,_Op,Arg,_Vs],argument_inspector(F,Arg)).
 access_kind([modify,F,_Op,Arg,_Vs1,_Vs2],argument_modifier(F,Arg)).
