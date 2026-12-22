@@ -19,14 +19,16 @@
 %       The name of the output file, without extension, is also used as
 %       the module name for the vector access module.
 %
-primitives_file(output('vector_access.pl')).
+%primitives_file(output('vector_access.pl')).
+primitives_file(output('vector_access_mage.pl')).
 
 
 %!      specification_module(?Path,?Module) is semidet.
 %
 %       Path and Module name of the state vector specification file.
 %
-specification_module(data(specification), specification).
+%specification_module(data(specification), specification).
+specification_module(data(mage_spec), mage_spec).
 
 
 %!      state_vector_terms(?Names) is semidet.
@@ -36,7 +38,7 @@ specification_module(data(specification), specification).
 %       Used to select state_vector_term/1 clauses to generate primitive
 %       state operations for.
 %
-state_vector_terms([plan
+state_vector_terms_([plan
                    %,goal
                    %,map_area
                    ,scan_area
@@ -50,6 +52,12 @@ state_vector_terms([plan
                    %,obstacles
                    %,objects
                    %,obstacle
+                   ]).
+state_vector_terms([turn
+                   ,game
+                   ,player
+                   ,turn_structure
+                   ,part_of_turn
                    ]).
 
 
@@ -87,12 +95,14 @@ state_vector_terms([plan
 %       makes manipulation (e.g. by modify/5 operations) simpler, while
 %       'term' makes debugging easier.
 %
-term_arguments(terms).
-%term_arguments(constants).
+%term_arguments(terms).
+term_arguments(constants).
 
 
 %!      types_module(?Path,?Module) is semidet.
 %
 %       Path and Module name of the file of type definitions.
 %
-types_module(data(types), types).
+%types_module(data(types), types).
+types_module(data(mage_types), mage_types).
+
